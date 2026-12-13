@@ -1,0 +1,202 @@
+/* ===============================================================
+   Waybar — Dark Emerald «цельная полоса»
+   Одна непрерывная полоса: без отдельных плашек, разделители-точки.
+   =============================================================== */
+
+@define-color bg     rgba(17, 20, 22, 0.98);
+@define-color group  rgba(43, 48, 51, 0.92);
+@define-color group2 rgba(36, 41, 44, 0.94);
+@define-color bg_pop rgba(29, 33, 37, 0.98);
+@define-color text   #edf2f2;
+@define-color dim    #c0c9cb;
+@define-color green  #3ecf8e;
+@define-color dot    rgba(255, 255, 255, 0.35);
+
+* {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    background-image: none;
+    box-shadow: none;
+    text-shadow: none;
+    font-family: "JetBrainsMono Nerd Font", "Hack Nerd Font", monospace;
+    font-weight: 600;
+    font-size: 13px;
+    min-height: 0;
+    padding: 0;
+    transition: none;
+}
+
+/* ---- Полоса ---- */
+window#waybar {
+    background: @bg;
+    color: @text;
+    border: 1px solid rgba(190, 205, 200, 0.24);
+    border-radius: 13px;
+    padding: 0 6px;
+}
+
+window#waybar.empty,
+window#waybar.solo {
+    background: @bg;
+}
+
+tooltip {
+    background: @bg_pop;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 4px;
+}
+tooltip label {
+    color: @text;
+    padding: 4px 6px;
+    font-size: 12px;
+}
+
+/* ---- Модули: без фона, только иконки и цифры ---- */
+#custom-separator, .separator {
+    color: @dot;
+    font-weight: 400;
+    font-size: 15px;
+    padding: 0 3px;
+    min-width: 0;
+}
+
+#custom-launcher {
+    color: #dce9e4;
+    font-size: 15px;
+    padding: 0 8px 0 5px;
+}
+#custom-launcher:hover { color: #ffffff; }
+
+#workspaces button {
+    color: @dim;
+    padding: 0 7px;
+    margin: 0;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    background-image: none;
+    box-shadow: none;
+    text-shadow: none;
+}
+#workspaces button.active {
+    color: #101816;
+    font-weight: 700;
+    background: @green;
+}
+#workspaces button.urgent { color: #f38ba8; }
+#workspaces button:hover {
+    color: @text;
+    background: rgba(62, 207, 142, 0.14);
+    box-shadow: none;
+}
+
+#cpu, #memory, #temperature, #disk,
+#window, #idle_inhibitor, #network, #backlight,
+#pulseaudio, #pulseaudio.microphone, #battery,
+#custom-weather, #tray, #custom-language, #clock,
+#custom-power {
+    padding: 0 5px;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    background-image: none;
+    box-shadow: none;
+}
+
+#cpu, #memory, #temperature, #disk { color: @text; }
+#cpu:hover, #memory:hover, #temperature:hover, #disk:hover { color: @green; }
+#temperature.critical { color: #f38ba8; }
+
+#window {
+    color: @text;
+    font-size: 13px;
+    padding: 0 12px;
+    min-width: 255px;
+}
+
+#idle_inhibitor { color: @dim; }
+#idle_inhibitor.activated { color: @green; }
+
+#network, #backlight, #custom-weather { color: @text; }
+#network:hover, #backlight:hover, #custom-weather:hover { color: @green; }
+
+#pulseaudio, #pulseaudio.microphone { color: @text; }
+#pulseaudio:hover, #pulseaudio.microphone:hover { color: @green; }
+#pulseaudio.muted { color: @dim; }
+
+#battery { color: @green; }
+#battery.warning:not(.charging) { color: #f9e2af; }
+#battery.critical:not(.charging) { color: #f38ba8; }
+
+#tray { padding: 0 6px; }
+#tray > .passive, #tray > .needs-attention { color: @dim; }
+#tray > .focused { color: @text; }
+
+#custom-language { color: @text; font-weight: 700; }
+#custom-language:hover { color: @green; }
+
+#clock { color: @text; font-weight: 600; }
+#clock:hover { color: @green; }
+
+#custom-power {
+    color: #f38ba8;
+    font-size: 15px;
+    padding: 0 4px 0 7px;
+}
+#custom-power:hover { color: #ff5f6d; }
+
+/* Компактные внутренние группы как на референсе. */
+#system,
+#controls,
+#workspaces,
+#custom-media,
+#tray {
+    background: @group;
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    border-radius: 10px;
+    margin: 4px 3px;
+    padding: 0 6px;
+}
+
+#system,
+#controls {
+    background: @group2;
+}
+
+#system > widget > label,
+#controls > widget > label {
+    padding: 0 5px;
+}
+
+#custom-media {
+    color: @text;
+    padding: 0 12px;
+    min-width: 190px;
+}
+
+#custom-media:hover { color: @text; }
+
+#clock {
+    color: @text;
+    padding: 0 13px;
+}
+
+#network,
+#bluetooth,
+#custom-language {
+    padding: 0 7px;
+}
+
+#bluetooth { color: @text; }
+#bluetooth.disabled { color: @dim; }
+
+#window {
+    padding-right: 12px;
+}
+
+#workspaces { min-width: 176px; }
+#system { min-width: 142px; }
+#controls { min-width: 144px; }

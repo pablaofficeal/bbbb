@@ -1,0 +1,262 @@
+// Waybar — «острова» поверх прозрачной панели. Старый конфиг: old/backup-*
+{
+    "layer": "top",
+    "position": "top",
+    "exclusive": true,
+    "height": 38,
+    "spacing": 0,
+    "margin-top": 6,
+    "margin-left": 8,
+    "margin-right": 8,
+    "fixed-center": true,
+    "reload_style_on_change": true,
+
+    "modules-left": [
+        "custom/launcher",
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "group/media",
+        "clock"
+    ],
+    "modules-right": [
+        "group/stats",
+        "tray",
+        "group/controls",
+        "custom/power"
+    ],
+
+    // ─── Левый край ──────────────────────────────────────────────
+    "custom/launcher": {
+        "format": "✦",
+        "on-click": "wofi --show drun",
+        "tooltip": false
+    },
+
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "persistent-workspaces": { "*": 5 },
+        "on-click": "activate",
+        "on-scroll-up": "hyprctl dispatch workspace e-1",
+        "on-scroll-down": "hyprctl dispatch workspace e+1"
+    },
+
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 45,
+        "separate-outputs": true,
+        "icon": true,
+        "icon-size": 15,
+        "rewrite": {
+            "(.*) - Visual Studio Code": "$1",
+            "(.*) — Mozilla Firefox": "$1",
+            "(.*) - Brave": "$1",
+            "(.*) - Google Chrome": "$1"
+        }
+    },
+
+    // ─── Центр: медиа + часы ─────────────────────────────────────
+    "group/media": {
+        "orientation": "horizontal",
+        "modules": ["custom/media-prev", "mpris", "custom/media-next"]
+    },
+
+    // Кнопки видны только когда есть плеер
+    "custom/media-prev": {
+        "exec": "echo 󰒮",
+        "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
+        "interval": 2,
+        "on-click": "playerctl previous",
+        "tooltip": false
+    },
+    "custom/media-next": {
+        "exec": "echo 󰒭",
+        "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
+        "interval": 2,
+        "on-click": "playerctl next",
+        "tooltip": false
+    },
+
+    "mpris": {
+        "interval": 1,
+        "format": "{player_icon}  {dynamic}",
+        "format-paused": "{status_icon}  {dynamic}",
+        "format-stopped": "",
+        "dynamic-order": ["title", "artist"],
+        "dynamic-separator": " · ",
+        "dynamic-len": 38,
+        "player-icons": {
+            "default": "󰎆",
+            "spotify": "󰓇",
+            "firefox": "󰈹",
+            "brave": "󰖟",
+            "chromium": "󰊯",
+            "mpv": "󰐹",
+            "vlc": "󰕼"
+        },
+        "status-icons": {
+            "paused": "󰏤"
+        },
+        "tooltip-format": "{player} · {status}\n{title}\n{artist}  {album}\n{position} / {length}",
+        "on-click": "play-pause",
+        "on-click-right": "next",
+        "on-click-middle": "previous"
+    },
+
+    "clock": {
+        "interval": 60,
+        "format": "{:%H:%M}",
+        "format-alt": "{:%a, %d %B  %H:%M}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "months":   "<span color='#edf2f2'><b>{}</b></span>",
+                "days":     "<span color='#c2cbcd'>{}</span>",
+                "weeks":    "<span color='#5f6b6e'>W{}</span>",
+                "weekdays": "<span color='#48d69a'><b>{}</b></span>",
+                "today":    "<span color='#0d1712' background='#48d69a'><b> {} </b></span>"
+            }
+        },
+        "actions": {
+            "on-click-right": "mode",
+            "on-scroll-up": "shift_down",
+            "on-scroll-down": "shift_up"
+        }
+    },
+
+    // ─── Правый край ─────────────────────────────────────────────
+    "group/stats": {
+        "orientation": "horizontal",
+        "modules": ["cpu", "memory", "temperature"]
+    },
+
+    "cpu": {
+        "interval": 5,
+        "format": "󰍛 {usage}%",
+        "states": { "warning": 70, "critical": 90 },
+        "on-click": "kitty --class btop -e btop"
+    },
+
+    "memory": {
+        "interval": 10,
+        "format": "󰘚 {percentage}%",
+        "states": { "warning": 75, "critical": 90 },
+        "tooltip-format": "RAM  {used:0.1f} / {total:0.1f} G\nSwap {swapUsed:0.1f} / {swapTotal:0.1f} G",
+        "on-click": "kitty --class btop -e btop"
+    },
+
+    "temperature": {
+        "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+        "critical-threshold": 80,
+        "format": "󰔏 {temperatureC}°",
+        "format-critical": "󰸁 {temperatureC}°"
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 10,
+        "show-passive-items": true
+    },
+
+    "group/controls": {
+        "orientation": "horizontal",
+        "modules": [
+            "hyprland/language",
+            "custom/vpn",
+            "network",
+            "bluetooth",
+            "pulseaudio",
+            "backlight",
+            "idle_inhibitor",
+            "battery"
+        ]
+    },
+
+    "hyprland/language": {
+        "format": "{}",
+        "format-en": "EN",
+        "format-ru": "RU",
+        "on-click": "hyprctl switchxkblayout at-translated-set-2-keyboard next"
+    },
+
+    "custom/vpn": {
+        "exec": "~/.config/waybar/scripts/vpn.sh",
+        "return-type": "json",
+        "interval": 5,
+        "on-click": "~/.config/waybar/scripts/vpn.sh toggle",
+        "signal": 8
+    },
+
+    "network": {
+        "interval": 5,
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤭",
+        "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
+        "tooltip-format-wifi": "{essid}  {signalStrength}%\n{ipaddr}\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}",
+        "tooltip-format-disconnected": "Нет сети",
+        "on-click": "nm-connection-editor"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "format-connected": "󰂱 {num_connections}",
+        "tooltip-format": "{controller_alias}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "blueman-manager"
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 —",
+        "format-icons": {
+            "headphone": "󰋋",
+            "headset": "󰋎",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "tooltip-format": "{desc}",
+        "scroll-step": 5,
+        "on-click": "pamixer -t",
+        "on-click-right": "pavucontrol"
+    },
+
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{icon}",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "tooltip-format": "Яркость {percent}%",
+        "on-scroll-up": "brightnessctl set 5%+",
+        "on-scroll-down": "brightnessctl set 5%-"
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": { "activated": "󰅶", "deactivated": "󰾪" },
+        "tooltip-format-activated": "Не засыпать: вкл",
+        "tooltip-format-deactivated": "Не засыпать: выкл"
+    },
+
+    "battery": {
+        "interval": 10,
+        "states": { "warning": 30, "critical": 15 },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "󰚥 {capacity}%",
+        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "{timeTo}\n{power} W"
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "on-click": "wlogout",
+        "tooltip": false
+    }
+}

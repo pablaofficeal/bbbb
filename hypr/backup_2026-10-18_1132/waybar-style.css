@@ -1,0 +1,156 @@
+/* Glass cyan-green — Waybar */
+@define-color bg0   rgba(17, 17, 27, 0.72);
+@define-color bg1   rgba(24, 24, 37, 0.78);
+@define-color border rgba(51, 204, 255, 0.35);
+@define-color border2 rgba(0, 255, 153, 0.30);
+@define-color text  #e6f4ff;
+@define-color dim   #8b9bb4;
+@define-color cyan  #33ccff;
+@define-color green #00ff99;
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "Hack Nerd Font", monospace;
+    font-weight: 600;
+    font-size: 14px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @text;
+    margin: 0;
+    padding: 0;
+}
+
+tooltip {
+    background: @bg1;
+    border-radius: 12px;
+    border: 1px solid @border;
+    opacity: 0.97;
+}
+tooltip label { color: @text; padding: 6px; }
+
+/* Pills — glass */
+#workspaces,
+#custom-launcher,
+#cpu, #memory, #temperature, #disk,
+#window,
+#idle_inhibitor, #network, #backlight,
+#pulseaudio, #pulseaudio.microphone,
+#battery, #custom-weather, #tray,
+#custom-language, #clock, #custom-power {
+    background: @bg0;
+    border: 1px solid @border;
+    border-radius: 14px;
+    padding: 0 14px;
+    margin: 8px 0;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#workspaces {
+    padding: 0 8px;
+    margin-left: 10px;
+}
+#workspaces button {
+    padding: 0 9px;
+    margin: 5px 3px;
+    border-radius: 9px;
+    color: @dim;
+}
+#workspaces button.active {
+    color: #06121a;
+    background: linear-gradient(135deg, @cyan 0%, @green 100%);
+    min-width: 38px;
+}
+#workspaces button.urgent {
+    color: #14060a;
+    background: #f38ba8;
+    animation: blink 1s linear infinite;
+}
+#workspaces button:hover {
+    background: rgba(51, 204, 255, 0.18);
+    color: @text;
+}
+@keyframes blink { 50% { opacity: 0.5; } }
+
+#custom-launcher {
+    color: @cyan;
+    font-size: 19px;
+    margin-left: 10px;
+    padding: 0 15px;
+}
+#custom-launcher:hover {
+    background: linear-gradient(135deg, @cyan, @green);
+    color: #06121a;
+}
+
+#cpu { color: @cyan; }
+#memory { color: @green; }
+#temperature { color: #f9e2af; }
+#temperature.critical { color: #f38ba8; animation: blink 0.5s infinite; }
+#disk { color: #89dceb; }
+#cpu:hover, #memory:hover, #temperature:hover, #disk:hover {
+    background: linear-gradient(135deg, rgba(51,204,255,0.9), rgba(0,255,153,0.9));
+    color: #06121a;
+}
+
+#window {
+    margin: 8px 60px;
+    padding: 0 20px;
+    color: @text;
+    border-color: @border2;
+}
+
+#network { color: #89dceb; }
+#backlight { color: #f9e2af; }
+#pulseaudio {
+    color: @cyan;
+    border-radius: 14px 0 0 14px;
+    border-right: 0;
+    margin-right: 0;
+}
+#pulseaudio.microphone {
+    color: @green;
+    border-radius: 0 14px 14px 0;
+    border-left: 0;
+    margin-left: 0;
+}
+#pulseaudio:hover, #pulseaudio.microphone:hover,
+#network:hover, #backlight:hover {
+    background: linear-gradient(135deg, @cyan, @green);
+    color: #06121a;
+}
+#pulseaudio.muted { color: @dim; }
+
+#battery { color: @green; }
+#battery.warning:not(.charging) { color: #f9e2af; }
+#battery.critical:not(.charging) { color: #f38ba8; animation: blink 0.5s infinite; }
+#battery:hover {
+    background: linear-gradient(135deg, @cyan, @green);
+    color: #06121a;
+}
+
+#custom-weather { color: #94e2d5; }
+#custom-language { color: #f9e2af; }
+#clock { color: @text; font-weight: 700; }
+#custom-weather:hover, #custom-language:hover, #clock:hover {
+    background: rgba(51, 204, 255, 0.18);
+    color: @text;
+}
+
+#tray { padding: 0 12px; }
+#idle_inhibitor { color: @dim; padding: 0 11px; }
+#idle_inhibitor.activated { color: @green; background: rgba(0, 255, 153, 0.12); }
+
+#custom-power {
+    color: #f38ba8;
+    font-size: 17px;
+    margin-right: 10px;
+}
+#custom-power:hover {
+    background: linear-gradient(135deg, #ff5f6d, #f38ba8);
+    color: #14060a;
+}

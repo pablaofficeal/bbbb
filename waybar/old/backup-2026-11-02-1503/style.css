@@ -1,0 +1,107 @@
+/* Dark Emerald — continuous, steady Waybar */
+@define-color bar       rgba(17, 20, 23, 0.97);
+@define-color text      #edf2f2;
+@define-color secondary #c2cbcd;
+@define-color muted     #a3afb2;
+@define-color green     #48d69a;
+@define-color line      rgba(210, 225, 220, 0.14);
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Hack Nerd Font", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: @text;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    background-image: none;
+    box-shadow: none;
+    text-shadow: none;
+    transition: none;
+}
+
+window#waybar {
+    background: @bar;
+    color: @text;
+    border: 1px solid @line;
+    border-radius: 14px;
+    padding: 0 12px;
+}
+
+tooltip {
+    background: #202629;
+    color: @text;
+    border: 1px solid @line;
+    border-radius: 8px;
+    padding: 5px 8px;
+}
+tooltip label { color: @text; }
+
+/* Left: app mark and active-window title. */
+#custom-launcher {
+    color: @text;
+    font-size: 16px;
+    padding: 0 8px 0 3px;
+}
+#window {
+    color: @text;
+    font-size: 12px;
+    min-width: 360px;
+    padding: 0 12px 0 2px;
+    border-right: 1px solid @line;
+}
+
+/* Center status: fixed footprints prevent changing digits shifting the bar. */
+#cpu, #memory, #temperature {
+    color: @secondary;
+    min-width: 48px;
+    padding: 0 4px;
+}
+#temperature.critical { color: #ff8799; }
+#custom-media {
+    color: @muted;
+    min-width: 132px;
+    padding: 0 12px;
+    border-left: 1px solid @line;
+    border-right: 1px solid @line;
+}
+#workspaces {
+    min-width: 150px;
+    padding: 0 5px;
+}
+#workspaces button {
+    color: @muted;
+    min-width: 25px;
+    padding: 0 5px;
+    border-radius: 999px;
+}
+#workspaces button.active {
+    background: @green;
+    color: #0d1712;
+    font-weight: 800;
+}
+#workspaces button.urgent { color: #ff8799; }
+#workspaces button:hover { color: @text; }
+
+/* Right: date, controls and tray, all readable and without capsules. */
+#clock {
+    color: @text;
+    padding: 0 12px;
+    border-left: 1px solid @line;
+}
+#idle_inhibitor, #backlight, #pulseaudio,
+#battery, #tray, #custom-language, #network,
+#bluetooth, #custom-power {
+    color: @text;
+    padding: 0 6px;
+}
+#idle_inhibitor.activated, #battery { color: @green; }
+#pulseaudio.muted, #bluetooth.disabled { color: @muted; }
+#battery.warning:not(.charging) { color: #ffd479; }
+#battery.critical:not(.charging), #custom-power { color: #ff8799; }
+#tray { padding: 0 8px; }
+#custom-language { font-weight: 700; }
+#custom-power { font-size: 15px; padding-left: 8px; }

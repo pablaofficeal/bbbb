@@ -1,0 +1,111 @@
+# ================================================================
+#  Hyprlock — Graphite
+#  Фон: те же обои, что на рабочем столе, затемнённые и размытые.
+#  Сверху время и дата, по центру поле пароля (видно всегда),
+#  снизу пользователь и раскладка.
+# ================================================================
+
+$wall   = /home/pabla/TPAI_Clipboard_d19d642ae55f08d4ed7c610d3e435fa0-topaz-upscale-1.8x_optimized.png
+$font   = JetBrainsMono Nerd Font
+$text   = rgb(230, 232, 234)
+$dim    = rgb(139, 146, 152)
+$accent = rgb(143, 168, 200)
+$panel  = rgba(24, 27, 30, 0.85)
+$line   = rgba(42, 47, 52, 1.0)
+$red    = rgb(217, 139, 139)
+
+general {
+    grace = 1
+    hide_cursor = true
+    immediate_render = true
+}
+
+background {
+    monitor =
+    path = $wall
+    color = rgb(18, 20, 22)
+    blur_size = 10
+    blur_passes = 3
+    noise = 0.01
+    contrast = 0.9
+    brightness = 0.45
+    vibrancy = 0.0
+}
+
+# ---------- Время ----------
+label {
+    monitor =
+    text = $TIME
+    color = $text
+    font_size = 104
+    font_family = $font Light
+    position = 0, 190
+    halign = center
+    valign = center
+}
+
+# ---------- Дата ----------
+label {
+    monitor =
+    text = cmd[update:60000] ~/.config/hypr/scripts/lock-date.sh
+    color = $dim
+    font_size = 17
+    font_family = $font
+    position = 0, 90
+    halign = center
+    valign = center
+}
+
+# ---------- Поле пароля ----------
+input-field {
+    monitor =
+    size = 320, 52
+    outline_thickness = 1
+    rounding = 12
+
+    outer_color = $line
+    inner_color = $panel
+    font_color = $text
+    font_family = $font
+    check_color = $accent
+    fail_color = $red
+    capslock_color = rgb(217, 192, 139)
+
+    dots_size = 0.22
+    dots_spacing = 0.5
+    dots_center = true
+    dots_rounding = -1
+
+    fade_on_empty = false
+    placeholder_text = <span foreground="##8b9298">Пароль</span>
+    fail_text = <span foreground="##d98b8b">Неверный пароль ($ATTEMPTS)</span>
+    hide_input = false
+
+    position = 0, -20
+    halign = center
+    valign = center
+}
+
+# ---------- Пользователь ----------
+label {
+    monitor =
+    text =   $USER
+    color = $dim
+    font_size = 13
+    font_family = $font
+    position = 0, 60
+    halign = center
+    valign = bottom
+}
+
+# ---------- Раскладка ----------
+label {
+    monitor =
+    text = $LAYOUT
+    color = $dim
+    font_size = 12
+    font_family = $font
+    position = 0, 34
+    halign = center
+    valign = bottom
+}

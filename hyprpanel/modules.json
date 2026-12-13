@@ -1,0 +1,18 @@
+{
+  "custom/vpn": {
+    "icon": {
+      "on": "󰦝",
+      "off": "󰦞",
+      "default": "󰦞"
+    },
+    "label": "{text}",
+    "tooltip": "{tooltip}",
+    "execute": "~/.config/hyprpanel/scripts/vpn.sh",
+    "executeOnAction": "~/.config/hyprpanel/scripts/vpn.sh",
+    "interval": 3000,
+    "hideOnEmpty": true,
+    "actions": {
+      "onLeftClick": "~/.config/hyprpanel/scripts/vpn.sh toggle"
+    }
+  }
+}

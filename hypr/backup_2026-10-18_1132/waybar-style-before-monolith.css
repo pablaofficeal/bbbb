@@ -1,0 +1,113 @@
+/* ===============================================================
+   Waybar — Dark Emerald «цельная полоса»
+   Одна непрерывная полоса: без отдельных плашек, разделители-точки.
+   =============================================================== */
+
+@define-color bg     rgba(26, 29, 33, 0.82);
+@define-color bg_pop rgba(33, 37, 42, 0.92);
+@define-color text   #dfe3e6;
+@define-color dim    #7f868e;
+@define-color green  #3ecf8e;
+@define-color dot    rgba(255, 255, 255, 0.35);
+
+* {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    font-family: "JetBrainsMono Nerd Font", "Hack Nerd Font", monospace;
+    font-weight: 600;
+    font-size: 13px;
+    min-height: 0;
+    padding: 0 2px;
+    transition: color 0.15s ease;
+}
+
+/* ---- Полоса ---- */
+window#waybar {
+    background: @bg;
+    color: @text;
+    border-bottom: 1px solid rgba(62, 207, 142, 0.16);
+    border-radius: 0 0 12px 12px;
+    padding: 0 12px;
+    margin: 0 6px;
+}
+
+tooltip {
+    background: @bg_pop;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 4px;
+}
+tooltip label {
+    color: @text;
+    padding: 4px 6px;
+    font-size: 12px;
+}
+
+/* ---- Модули: без фона, только иконки и цифры ---- */
+#custom-separator, .separator {
+    color: @dot;
+    font-weight: 400;
+    font-size: 15px;
+    padding: 0 2px;
+    min-width: 0;
+}
+
+#custom-launcher {
+    color: @green;
+    font-size: 17px;
+    margin: 0 2px;
+}
+#custom-launcher:hover { color: #ffffff; }
+
+#workspaces button {
+    color: @dim;
+    padding: 0 6px;
+    margin: 0;
+    border-radius: 8px;
+}
+#workspaces button.active {
+    color: @green;
+    font-weight: 700;
+}
+#workspaces button.urgent { color: #f38ba8; }
+#workspaces button:hover { color: @text; }
+
+#cpu, #memory, #temperature, #disk { color: @dim; }
+#cpu:hover, #memory:hover, #temperature:hover, #disk:hover { color: @green; }
+#temperature.critical { color: #f38ba8; }
+
+#window {
+    color: @dim;
+    font-size: 12px;
+}
+
+#idle_inhibitor { color: @dim; }
+#idle_inhibitor.activated { color: @green; }
+
+#network, #backlight, #custom-weather { color: @text; }
+#network:hover, #backlight:hover, #custom-weather:hover { color: @green; }
+
+#pulseaudio, #pulseaudio.microphone { color: @text; }
+#pulseaudio:hover, #pulseaudio.microphone:hover { color: @green; }
+#pulseaudio.muted { color: @dim; }
+
+#battery { color: @green; }
+#battery.warning:not(.charging) { color: #f9e2af; }
+#battery.critical:not(.charging) { color: #f38ba8; }
+
+#tray { padding: 0 4px; }
+#tray > .passive, #tray > .needs-attention { color: @dim; }
+#tray > .focused { color: @text; }
+
+#custom-language { color: @text; font-weight: 700; }
+#custom-language:hover { color: @green; }
+
+#clock { color: @text; font-weight: 600; }
+#clock:hover { color: @green; }
+
+#custom-power {
+    color: #f38ba8;
+    font-size: 15px;
+}
+#custom-power:hover { color: #ff5f6d; }

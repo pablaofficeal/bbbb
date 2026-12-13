@@ -1,0 +1,64 @@
+/* Graphite — Wofi */
+@define-color bg      rgba(24, 27, 30, 0.96);
+@define-color input   #1f2327;
+@define-color line    #2a2f34;
+@define-color text    #e6e8ea;
+@define-color dim     #8b9298;
+@define-color accent  #8fa8c8;
+@define-color sel     rgba(143, 168, 200, 0.12);
+
+window {
+    background-color: transparent;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#outer-box {
+    background-color: @bg;
+    border: 1px solid @line;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+#scroll { padding: 6px 2px; margin-top: 8px; }
+
+#input {
+    background-color: @input;
+    color: @text;
+    outline: none;
+    box-shadow: none;
+    border: 1px solid @line;
+    border-radius: 10px;
+    font-size: 15px;
+    padding: 12px 16px;
+    margin: 2px;
+}
+#input:focus { border-color: @accent; }
+#input::placeholder { color: @dim; }
+
+#inner-box { margin: 6px 2px; }
+#img { margin: 0 12px 0 6px; }
+
+#entry {
+    border-radius: 10px;
+    padding: 8px 8px;
+    margin: 2px 0;
+    min-height: 46px;
+    background-color: transparent;
+    border: 1px solid transparent;
+}
+#entry:hover { background: rgba(255, 255, 255, 0.04); }
+#entry:selected {
+    background: @sel;
+    border-color: rgba(143, 168, 200, 0.35);
+    outline: none;
+}
+#text { color: @text; }
+#entry:selected #text { color: @text; font-weight: 600; }
+#unselected { color: @dim; }
+
+scrollbar { background: transparent; width: 6px; }
+scrollbar slider { background: @line; border-radius: 6px; min-height: 40px; }
+scrollbar slider:hover { background: @dim; }
+scrollbar trough { background: transparent; }

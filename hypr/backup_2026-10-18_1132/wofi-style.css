@@ -1,0 +1,79 @@
+/* Wofi Glass cyan-green */
+@define-color bg      rgba(17, 17, 27, 0.82);
+@define-color bg2     rgba(24, 24, 37, 0.90);
+@define-color surface #313244;
+@define-color surface1 #45475a;
+@define-color text    #e6f4ff;
+@define-color dim     #8b9bb4;
+@define-color cyan    #33ccff;
+@define-color green   #00ff99;
+
+window {
+    background-color: transparent;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#outer-box {
+    background-color: @bg;
+    border: 1px solid rgba(51, 204, 255, 0.40);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 255, 153, 0.08);
+}
+
+#scroll { padding: 8px 4px; margin-top: 8px; }
+
+#input {
+    background-color: @bg2;
+    color: @text;
+    outline: none;
+    box-shadow: none;
+    border: 1px solid rgba(51, 204, 255, 0.35);
+    border-radius: 12px;
+    font-size: 15px;
+    padding: 14px 18px;
+    margin: 4px;
+}
+#input:focus {
+    border-color: @cyan;
+    box-shadow: 0 0 0 2px rgba(51, 204, 255, 0.20), 0 0 18px rgba(0,255,153,0.15);
+}
+#input::placeholder { color: @dim; }
+
+#inner-box { margin: 8px 4px; }
+#img {
+    margin: 0 14px 0 8px;
+    padding: 6px;
+    background-color: rgba(51, 204, 255, 0.10);
+    border-radius: 10px;
+}
+
+#entry {
+    border-radius: 12px;
+    padding: 10px 8px;
+    margin: 4px 0;
+    min-height: 50px;
+    background-color: transparent;
+    border: 1px solid transparent;
+}
+#entry:hover {
+    background: rgba(51, 204, 255, 0.10);
+    border-color: rgba(51, 204, 255, 0.25);
+}
+#entry:selected {
+    background: linear-gradient(135deg, rgba(51,204,255,0.28), rgba(0,255,153,0.20));
+    border-color: @cyan;
+    outline: none;
+}
+#entry:selected #img { background-color: rgba(51,204,255,0.30); }
+#text { color: @text; font-weight: 600; }
+#entry:selected #text { color: @cyan; font-weight: 700; }
+#entry:hover #text { color: @green; }
+#unselected { color: @dim; }
+
+scrollbar { background: transparent; width: 8px; }
+scrollbar slider { background: @surface1; border-radius: 8px; min-height: 40px; }
+scrollbar slider:hover { background: @cyan; }
+scrollbar trough { background: transparent; }

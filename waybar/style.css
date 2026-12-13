@@ -1,0 +1,158 @@
+/* Dark Emerald — острова */
+@define-color island    rgba(17, 20, 23, 0.94);
+@define-color hover     rgba(255, 255, 255, 0.06);
+@define-color text      #edf2f2;
+@define-color secondary #c2cbcd;
+@define-color muted     #7d898c;
+@define-color green     #48d69a;
+@define-color yellow    #ffd479;
+@define-color red       #ff8799;
+@define-color line      rgba(210, 225, 220, 0.12);
+
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: transparent;
+    color: @text;
+}
+
+tooltip {
+    background: #1b2023;
+    border: 1px solid @line;
+    border-radius: 10px;
+}
+tooltip label { color: @text; padding: 2px 4px; }
+
+/* ── Острова ─────────────────────────────────────────────── */
+#custom-launcher,
+#workspaces,
+#window,
+#clock,
+#stats,
+#tray,
+#controls,
+#custom-power {
+    background: @island;
+    border: 1px solid @line;
+    border-radius: 12px;
+    margin: 0 3px;
+    padding: 0 12px;
+}
+
+/* Пустые модули не должны рисовать пустой остров */
+window#waybar.empty #window { background: transparent; border-color: transparent; }
+
+/* ── Лево ────────────────────────────────────────────────── */
+#custom-launcher {
+    color: @green;
+    font-size: 16px;
+    padding: 0 13px 0 12px;
+    margin-left: 0;
+}
+#custom-launcher:hover { background: #1f2a26; }
+
+#workspaces { padding: 0 6px; }
+#workspaces button {
+    color: @muted;
+    padding: 0 6px;
+    margin: 6px 1px;
+    border-radius: 8px;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+#workspaces button.active {
+    color: #0d1712;
+    background: @green;
+    padding: 0 12px;
+}
+#workspaces button.urgent { color: @red; }
+#workspaces button:hover {
+    background: @hover;
+    color: @text;
+    box-shadow: none;
+}
+#workspaces button.active:hover { background: @green; color: #0d1712; }
+
+#window { color: @secondary; font-weight: 500; }
+
+/* ── Центр ───────────────────────────────────────────────── */
+/* Фон на самих модулях, а не на группе: без плеера все три скрыты — острова нет */
+#custom-media-prev, #mpris, #custom-media-next {
+    background: @island;
+    border-top: 1px solid @line;
+    border-bottom: 1px solid @line;
+}
+#mpris { color: @text; padding: 0 10px; }
+#mpris.paused { color: @muted; }
+#custom-media-prev,
+#custom-media-next {
+    color: @secondary;
+    font-size: 14px;
+}
+#custom-media-prev {
+    border-left: 1px solid @line;
+    border-radius: 12px 0 0 12px;
+    padding: 0 4px 0 12px;
+    margin-left: 3px;
+}
+#custom-media-next {
+    border-right: 1px solid @line;
+    border-radius: 0 12px 12px 0;
+    padding: 0 12px 0 4px;
+    margin-right: 3px;
+}
+#custom-media-prev:hover,
+#custom-media-next:hover { color: @green; }
+
+#clock {
+    color: @text;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 0 16px;
+}
+
+/* ── Право ───────────────────────────────────────────────── */
+#cpu, #memory, #temperature {
+    color: @secondary;
+    padding: 0 6px;
+}
+#cpu.warning, #memory.warning { color: @yellow; }
+#cpu.critical, #memory.critical, #temperature.critical { color: @red; }
+
+#tray { padding: 0 10px; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
+
+#controls { padding: 0 6px; }
+#language, #custom-vpn, #network, #bluetooth,
+#pulseaudio, #backlight, #idle_inhibitor, #battery {
+    color: @text;
+    padding: 0 7px;
+}
+#language { color: @secondary; font-weight: 700; }
+#custom-vpn.off { color: @muted; }
+#custom-vpn.on { color: @green; }
+#network.disconnected, #bluetooth.disabled, #bluetooth.off,
+#pulseaudio.muted { color: @muted; }
+#bluetooth.connected { color: @green; }
+#idle_inhibitor.activated { color: @green; }
+#battery { color: @green; }
+#battery.charging, #battery.plugged { color: @green; }
+#battery.warning:not(.charging) { color: @yellow; }
+#battery.critical:not(.charging) { color: @red; }
+
+#custom-power {
+    color: @red;
+    font-size: 14px;
+    padding: 0 14px 0 12px;
+    margin-right: 0;
+}
+#custom-power:hover { background: #2a1c20; }

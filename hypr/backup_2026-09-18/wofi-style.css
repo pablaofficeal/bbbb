@@ -1,0 +1,228 @@
+/* Catppuccin Mocha Colors */
+@define-color base   #1e1e2e;
+@define-color mantle #181825;
+@define-color crust  #11111b;
+
+@define-color text     #cdd6f4;
+@define-color subtext0 #a6adc8;
+@define-color subtext1 #bac2de;
+
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color surface2 #585b70;
+
+@define-color overlay0 #6c7086;
+@define-color overlay1 #7f849c;
+
+@define-color blue      #89b4fa;
+@define-color lavender  #b4befe;
+@define-color sapphire  #74c7ec;
+@define-color mauve     #cba6f7;
+@define-color pink      #f5c2e7;
+@define-color red       #f38ba8;
+
+/* Main window */
+window {
+    background-color: transparent;
+    font-family: "JetBrainsMono Nerd Font", "Hack Nerd Font", "FiraCode Nerd Font", monospace;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Outer box with blur effect */
+#outer-box {
+    background-color: alpha(@base, 0.95);
+    border: 2px solid @surface0;
+    border-radius: 16px;
+    padding: 16px;
+    margin: 0;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* Scroll area */
+#scroll {
+    padding: 8px 4px;
+    margin-top: 8px;
+}
+
+/* Input field */
+#input {
+    background-color: @surface0;
+    color: @text;
+    outline: none;
+    box-shadow: none;
+    border: 2px solid @surface1;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 18px;
+    margin: 4px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#input:focus {
+    border-color: @mauve;
+    background-color: @surface1;
+    box-shadow: 0 0 0 2px alpha(@mauve, 0.2);
+}
+
+#input::placeholder {
+    color: @overlay0;
+}
+
+/* Inner box containing entries */
+#inner-box {
+    margin: 8px 4px;
+    font-size: 14px;
+}
+
+/* Image/Icon */
+#img {
+    margin: 0 14px 0 8px;
+    padding: 6px;
+    background-color: alpha(@surface0, 0.5);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+/* Entry item */
+#entry {
+    border-radius: 12px;
+    padding: 10px 8px;
+    margin: 4px 0;
+    background-color: transparent;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    border: 2px solid transparent;
+}
+
+#entry:hover {
+    background: linear-gradient(90deg, alpha(@surface0, 0.8), alpha(@surface1, 0.6));
+    border-color: @surface2;
+    transform: translateX(4px);
+}
+
+#entry:selected {
+    background: linear-gradient(135deg, alpha(@mauve, 0.3), alpha(@pink, 0.2));
+    border-color: @mauve;
+    outline: none;
+    transform: translateX(6px);
+}
+
+#entry:selected #img {
+    background-color: alpha(@mauve, 0.3);
+    transform: scale(1.1);
+}
+
+/* Text styling */
+#text {
+    color: @text;
+    font-weight: 600;
+    font-size: 14px;
+    margin: 0;
+    padding: 0;
+    transition: color 0.2s ease;
+}
+
+#entry:selected #text {
+    color: @mauve;
+    font-weight: 700;
+}
+
+#entry:hover #text {
+    color: @lavender;
+}
+
+/* Unselected entries */
+#unselected {
+    color: @subtext0;
+}
+
+/* No results message */
+#no-actions {
+    color: @overlay0;
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+}
+
+/* Scrollbar styling */
+scrollbar {
+    background-color: transparent;
+    border: none;
+    width: 8px;
+}
+
+scrollbar slider {
+    background-color: @surface1;
+    border-radius: 8px;
+    border: none;
+    min-height: 40px;
+}
+
+scrollbar slider:hover {
+    background-color: @surface2;
+}
+
+scrollbar slider:active {
+    background-color: @mauve;
+}
+
+scrollbar trough {
+    background-color: transparent;
+    border-radius: 8px;
+    margin: 4px;
+}
+
+/* Custom animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#outer-box {
+    animation: slideIn 0.2s ease-out;
+}
+
+/* Column layout improvements */
+#entry {
+    min-height: 50px;
+}
+
+/* Alternative color schemes for different modes */
+
+/* Dmenu mode */
+#mode-dmenu #entry:selected {
+    background: linear-gradient(135deg, alpha(@blue, 0.3), alpha(@sapphire, 0.2));
+    border-color: @blue;
+}
+
+#mode-dmenu #entry:selected #text {
+    color: @blue;
+}
+
+/* Run mode */
+#mode-run #entry:selected {
+    background: linear-gradient(135deg, alpha(@lavender, 0.3), alpha(@mauve, 0.2));
+    border-color: @lavender;
+}
+
+#mode-run #entry:selected #text {
+    color: @lavender;
+}
+
+/* Drun mode (default) */
+#mode-drun #entry:selected {
+    background: linear-gradient(135deg, alpha(@mauve, 0.3), alpha(@pink, 0.2));
+    border-color: @mauve;
+}
+
+#mode-drun #entry:selected #text {
+    color: @mauve;
+}
